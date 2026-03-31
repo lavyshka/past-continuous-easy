@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Past Continuous с Hello Kitty 🐱🎀</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #ffe6f0 0%, #ffd9e8 100%);
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, 'Poppins', 'Comic Neue', 'Comic Neue', sans-serif;
+            padding: 30px 20px;
+            color: #5e2a4a;
+        }
+
+        /* контейнер с кошачьими ушками */
+        .kitty-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #fffef7;
+            border-radius: 80px 80px 60px 60px;
+            box-shadow: 0 20px 35px rgba(255, 105, 180, 0.25);
+            overflow: hidden;
+            border: 2px solid #ffb7c5;
+            position: relative;
+        }
+
+        /* шапка с ушками и бантом */
+        .hello-header {
+            background: #ffb7c5;
+            padding: 20px 30px 20px 30px;
+            text-align: center;
+            position: relative;
+            border-bottom: 4px solid #ff91aa;
+        }
+
+        .ears {
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            display: flex;
+            gap: 25px;
+        }
+
+        .ear {
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-bottom: 40px solid #ffb7c5;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.05));
+        }
+
+        .ear.right-ear {
+            margin-left: 100px;
+        }
+
+        .kitty-bow {
+            position: absolute;
+            top: 10px;
+            right: 35px;
+            font-size: 48px;
+            filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.1));
+        }
+
+        .hello-header h1 {
+            font-size: 2.3rem;
+            letter-spacing: 2px;
+            background: white;
+            display: inline-block;
+            padding: 8px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            color: #e85d8f;
+            box-shadow: 0 5px 0 #ff91aa;
+            margin: 5px 0 0 0;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .hello-header p {
+            color: white;
+            font-weight: 600;
+            margin-top: 12px;
+            font-size: 1.1rem;
+            background: #ff85a1;
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 40px;
+        }
+
+        /* основной контент */
+        .content {
+            padding: 30px 35px 45px;
+        }
+
+        .task-card {
+            background: #fff5f9;
+            border-radius: 55px;
+            padding: 20px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 0 #ffcdd9;
+            transition: all 0.1s ease;
+            border: 1px solid #ffe2ec;
+        }
+
+        .task-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: #ffe2ec;
+            display: inline-flex;
+            padding: 8px 30px 8px 25px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            color: #c44f74;
+            box-shadow: 0 3px 0 #ffb7c5;
+        }
+
+        .task-title span {
+            font-size: 2rem;
+        }
+
+        .exercise-list {
+            list-style-type: none;
+        }
+
+        .exercise-item {
+            background: white;
+            margin: 18px 0;
+            padding: 16px 22px;
+            border-radius: 45px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 1.2rem;
+            border: 1px solid #ffe0ea;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.02);
+            transition: 0.1s;
+        }
+
+        .exercise-number {
+            background: #ffb7c5;
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            font-weight: bold;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .sentence {
+            flex: 1;
+            font-weight: 500;
+            color: #43212e;
+        }
+
+        .emoji-badge {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+        }
+
+        input {
+            border: 2px solid #ffcdd9;
+            border-radius: 60px;
+            padding: 12px 18px;
+            font-size: 1rem;
+            width: 220px;
+            font-family: monospace;
+            background: #fffbfd;
+            transition: 0.2s;
+            color: #3d1e2c;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ff91aa;
+            box-shadow: 0 0 0 3px #ffb7c570;
+        }
+
+        .check-btn {
+            background: #ffb7c5;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #5e2a4a;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.1s linear;
+            font-family: inherit;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .check-btn:active {
+            transform: scale(0.96);
+        }
+
+        .feedback {
+            margin-left: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-width: 60px;
+        }
+
+        .reset-all {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .reset-btn {
+            background: #ff85a1;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 5px 0 #b24c6b;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .reset-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #b24c6b;
+        }
+
+        .kitty-footer {
+            background: #ffe2ec;
+            text-align: center;
+            padding: 18px;
+            font-size: 0.9rem;
+            color: #e47499;
+            font-weight: 600;
+            border-top: 2px dashed #ffb7c5;
+        }
+
+        @media (max-width: 680px) {
+            .content {
+                padding: 20px;
+            }
+            .exercise-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            input {
+                width: 100%;
+            }
+            .task-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="kitty-container">
+    <div class="hello-header">
+        <div class="ears">
+            <div class="ear"></div>
+            <div class="ear right-ear"></div>
+        </div>
+        <div class="kitty-bow">
+            🎀🐱🎀
+        </div>
+        <h1>✨ Past Continuous ✨ <br> с Hello Kitty & друзьями</h1>
+        <p>🐾 грамматика с кошачьими лапками 🐾</p>
+    </div>
+
+    <div class="content">
+        <!-- ЗАДАНИЕ 1: Утверждения -->
+        <div class="task-card">
+            <div class="task-title">
+                <span>🐱📘</span> Задание 1 · Утверждения (+)
+            </div>
+            <ul class="exercise-list" id="task1-list">
+                <!-- динамически добавим через js, но можно и статику -->
+            </ul>
+            <div style="font-size: 0.85rem; margin-top: 10px; background:#ffeaf0; border-radius: 30px; padding: 6px 15px; display: inline-block;">
+                💡 Напиши глагол в Past Continuous (was/were + ing)
+            </div>
+        </div>
+
+        <!-- ЗАДАНИЕ 2: Отрицания -->
+        <div class="task-card">
+            <div class="task-title">
+                <span>😾❌</span> Задание 2 · Отрицания (–)
+            </div>
+            <ul class="exercise-list" id="task2-list"></ul>
+            <div style="font-size: 0.85rem; margin-top: 10px; background:#ffeaf0; border-radius: 30px; padding: 6px 15px; display: inline-block;">
+                💡 wasn't / weren't + V-ing  (напиши полную форму)
+            </div>
+        </div>
+
+        <!-- ЗАДАНИЕ 3: Вопросы -->
+        <div class="task-card">
+            <div class="task-title">
+                <span>❓🐱🎤</span> Задание 3 · Вопросы (?)
+            </div>
+            <ul class="exercise-list" id="task3-list"></ul>
+            <div style="font-size: 0.85rem; margin-top: 10px; background:#ffeaf0; border-radius: 30px; padding: 6px 15px; display: inline-block;">
+                💡 Начни с Was / Were … ? (весь вопрос полностью)
+            </div>
+        </div>
+
+        <div class="reset-all">
+            <button class="reset-btn" id="resetAllBtn">🐾 Очистить все ответы 🧼</button>
+        </div>
+    </div>
+    <div class="kitty-footer">
+        🎀 にゃん！  Hello Kitty одобряет Past Continuous  🎀  🐾  используй глаголы: eat, draw, sing, ride, sleep, drink, come, write, win, make, go, take, have  🐾
+    </div>
+</div>
+
+<script>
+    // ---- ЗАДАНИЕ 1: утверждения (положительные)
+    const task1Data = [
+        { text: "At 7 PM yesterday, I _____________ (eat) pizza.", emoji: "🍕", answer: "was eating", hint: "was eating" },
+        { text: "When the phone rang, she _____________ (draw) a flower.", emoji: "🌸", answer: "was drawing", hint: "was drawing" },
+        { text: "Last night, they _____________ (sing) a happy song.", emoji: "🎤", answer: "were singing", hint: "were singing" },
+        { text: "At 10 AM, he _____________ (ride) his bike in the park.", emoji: "🚲", answer: "was riding", hint: "was riding" },
+        { text: "While I was tired, I _____________ (sleep) on the sofa.", emoji: "🛋️", answer: "was sleeping", hint: "was sleeping" }
+    ];
+
+    // ЗАДАНИЕ 2: отрицания (–)
+    const task2Data = [
+        { text: "At noon, we _____________ (drink) coffee.", emoji: "☕ → ❌", answer: "weren't drinking", altAnswers: ["were not drinking"], hint: "weren't drinking / were not drinking" },
+        { text: "Yesterday at 5 PM, she _____________ (come) home.", emoji: "🏠 → ❌", answer: "wasn't coming", altAnswers: ["was not coming"], hint: "wasn't coming / was not coming" },
+        { text: "When I saw him, he _____________ (write) a letter.", emoji: "✍️ → ❌", answer: "wasn't writing", altAnswers: ["was not writing"], hint: "wasn't writing" },
+        { text: "At the party, they _____________ (win) — they were sitting.", emoji: "🪑 → ❌", answer: "weren't winning", altAnswers: ["were not winning"], hint: "weren't winning" },
+        { text: "During the race, he _____________ (win) — he was last.", emoji: "🏁 → ❌", answer: "wasn't winning", altAnswers: ["was not winning"], hint: "wasn't winning" }
+    ];
+
+    // ЗАДАНИЕ 3: вопросы (полностью вопросительная форма)
+    const task3Data = [
+        { text: "(you / sleep) at 11 PM last night?", emoji: "😴", answer: "Were you sleeping", altAnswers: ["were you sleeping"], hint: "Were you sleeping" },
+        { text: "(he / make) dinner when you called?", emoji: "🍳", answer: "Was he making", altAnswers: ["was he making"], hint: "Was he making" },
+        { text: "(they / go) to school when it started raining?", emoji: "🏫", answer: "Were they going", altAnswers: ["were they going"], hint: "Were they going" },
+        { text: "(she / take) a shower at 8 AM?", emoji: "🚿", answer: "Was she taking", altAnswers: ["was she taking"], hint: "Was she taking" },
+        { text: "(you / have) breakfast at 7 o’clock?", emoji: "🍳", answer: "Were you having", altAnswers: ["were you having"], hint: "Were you having" }
+    ];
+
+    // функция для нормализации (убираем лишние пробелы, приводим к нижнему регистру)
+    function normalize(str) {
+        return str.trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function checkAnswer(userAnswer, correctAnswer, altAnswers = []) {
+        let normalizedUser = normalize(userAnswer);
+        let normalizedCorrect = normalize(correctAnswer);
+        if (normalizedUser === normalizedCorrect) return true;
+        for (let alt of altAnswers) {
+            if (normalize(alt) === normalizedUser) return true;
+        }
+        // дополнительно: иногда пользователи пишут 'was not' вместо 'wasn't' - уже учтено в altAnswers, но на всякий случай
+        return false;
+    }
+
+    // создать интерактивные элементы для любого задания
+    function renderTask(containerId, taskArray, type) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = '';
+        taskArray.forEach((item, idx) => {
+            const li = document.createElement('li');
+            li.className = 'exercise-item';
+            li.id = `${containerId}-item-${idx}`;
+
+            const numberSpan = document.createElement('span');
+            numberSpan.className = 'exercise-number';
+            numberSpan.innerText = idx + 1;
+            
+            const sentenceSpan = document.createElement('span');
+            sentenceSpan.className = 'sentence';
+            sentenceSpan.innerHTML = `${item.text} ${item.emoji ? item.emoji : ''}`;
+            
+            const emojiSpan = document.createElement('span');
+            emojiSpan.className = 'emoji-badge';
+            if (item.emoji && !item.text.includes(item.emoji)) emojiSpan.innerText = item.emoji;
+            else emojiSpan.innerText = type === 'q' ? '❓' : '🐱';
+            
+            const inputField = document.createElement('input');
+            inputField.type = 'text';
+            inputField.placeholder = type === 'q' ? 'Напиши вопрос...' : 'Вставь глагол...';
+            inputField.autocomplete = 'off';
+            
+            const checkButton = document.createElement('button');
+            checkButton.innerText = '🐾 Проверить';
+            checkButton.className = 'check-btn';
+            
+            const feedbackSpan = document.createElement('span');
+            feedbackSpan.className = 'feedback';
+            feedbackSpan.innerText = '';
+            
+            // сохраним данные для проверки
+            li.dataset.correctAnswer = item.answer;
+            if (item.altAnswers) li.dataset.altAnswers = JSON.stringify(item.altAnswers);
+            else li.dataset.altAnswers = JSON.stringify([]);
+            
+            checkButton.addEventListener('click', () => {
+                const userVal = inputField.value;
+                if (!userVal.trim()) {
+                    feedbackSpan.innerHTML = '🐱 напиши ответ!';
+                    return;
+                }
+                let correctAns = li.dataset.correctAnswer;
+                let altAnswersArr = [];
+                try {
+                    altAnswersArr = JSON.parse(li.dataset.altAnswers || '[]');
+                } catch(e) { altAnswersArr = []; }
+                const isCorrect = checkAnswer(userVal, correctAns, altAnswersArr);
+                if (isCorrect) {
+                    feedbackSpan.innerHTML = '✅ 🎀 Молодец!';
+                    feedbackSpan.style.color = '#2b7a3e';
+                } else {
+                    feedbackSpan.innerHTML = `❌ Правильно: ${correctAns} ${item.hint ? '✨' + item.hint : ''}`;
+                    feedbackSpan.style.color = '#c43a5c';
+                }
+                // сохраняем ответ в localStorage? необязательно, но добавим милоту
+            });
+            
+            // загрузка сохраненного ответа из localStorage (опционально)
+            const stored = localStorage.getItem(`${containerId}-${idx}`);
+            if (stored) {
+                inputField.value = stored;
+                // но проверку не делаем автоматически, чтобы не спамить
+            }
+            inputField.addEventListener('input', () => {
+                localStorage.setItem(`${containerId}-${idx}`, inputField.value);
+                feedbackSpan.innerHTML = ''; // убираем старый фидбек при новом вводе
+            });
+            
+            li.appendChild(numberSpan);
+            li.appendChild(sentenceSpan);
+            li.appendChild(emojiSpan);
+            li.appendChild(inputField);
+            li.appendChild(checkButton);
+            li.appendChild(feedbackSpan);
+            container.appendChild(li);
+        });
+    }
+    
+    // отрисовка всех заданий
+    renderTask('task1-list', task1Data, 'pos');
+    renderTask('task2-list', task2Data, 'neg');
+    renderTask('task3-list', task3Data, 'q');
+    
+    // кнопка сброса всех ответов и localStorage
+    const resetBtn = document.getElementById('resetAllBtn');
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            // очищаем все поля input во всех трех списках
+            const allInputs = document.querySelectorAll('.exercise-item input');
+            allInputs.forEach(input => {
+                input.value = '';
+                // также очищаем фидбек для каждого
+                const parentLi = input.closest('.exercise-item');
+                if (parentLi) {
+                    const fb = parentLi.querySelector('.feedback');
+                    if (fb) fb.innerHTML = '';
+                }
+            });
+            // очищаем localStorage для всех ключей, которые мы использовали
+            for (let i = 0; i < task1Data.length; i++) localStorage.removeItem(`task1-list-${i}`);
+            for (let i = 0; i < task2Data.length; i++) localStorage.removeItem(`task2-list-${i}`);
+            for (let i = 0; i < task3Data.length; i++) localStorage.removeItem(`task3-list-${i}`);
+            // дополнительно показываем милое сообщение
+            const footerMsg = document.querySelector('.kitty-footer');
+            const originalText = footerMsg.innerHTML;
+            footerMsg.innerHTML = '🎀 Все ответы очищены! Мяу-молодец! 🧽🐱';
+            setTimeout(() => {
+                footerMsg.innerHTML = originalText;
+            }, 2000);
+        });
+    }
+    
+    // дополнительная кошачья черта: фоновая музыка отсутствует, но добавим небольшие подсказки при наведении
+    const style = document.createElement('style');
+    style.textContent = `
+        .exercise-item:hover {
+            background: #fff0f5;
+            transform: scale(1.01);
+            transition: 0.08s linear;
+            box-shadow: 0 6px 12px rgba(255,105,180,0.1);
+        }
+        input::placeholder {
+            color: #ffb2c2;
+            font-style: italic;
+        }
+        .check-btn:hover {
+            background: #ff91aa;
+            color: white;
+        }
+    `;
+    document.head.appendChild(style);
+    
+    // добавим интерактивную лапку на заголовок (просто эстетика)
+    const headerTitle = document.querySelector('.hello-header h1');
+    if(headerTitle) {
+        headerTitle.addEventListener('mouseenter', () => {
+            headerTitle.style.transform = 'scale(1.01)';
+            headerTitle.style.transition = '0.1s';
+        });
+        headerTitle.addEventListener('mouseleave', () => {
+            headerTitle.style.transform = 'scale(1)';
+        });
+    }
+    
+    // маленькая помощь: для отрицаний можно показывать пример в тултипе, но оставим в подсказках.
+    console.log("🐾 Past Continuous в стиле Hello Kitty загружен!");
+</script>
+</body>
+</html>
